@@ -605,7 +605,7 @@ function surface(w, h, tag) {
 
 function makeRig(images) {
   function part(name, x, y, w, h, mask, tint) {
-    const c = surface(w, h, name + '.png')
+    const c = surface(w, h, name + '.webp')
     const g = c.getContext('2d')
     g.translate(-x, -y)
     if (mask) {
@@ -614,7 +614,7 @@ function makeRig(images) {
       g.closePath()
       g.clip()
     }
-    g.drawImage(images[name + '.png'], 0, 0)
+    g.drawImage(images[name + '.webp'], 0, 0)
     if (tint) {
       g.globalCompositeOperation = 'source-atop'
       g.fillStyle = tint
@@ -963,9 +963,9 @@ function hitZone(r, x, y) {
 }
 function frameName(pose, ms) {
   const t = Math.max(0, ms)
-  if (pose === 'idle') return 'idle_' + IDLE[Math.floor(t / 220) % 6] + '.png'
-  if (pose === 'walk') return 'walk_' + ((Math.floor(t / 130) % 4) + 1) + '.png'
-  return pose + '.png'
+  if (pose === 'idle') return 'idle_' + IDLE[Math.floor(t / 220) % 6] + '.webp'
+  if (pose === 'walk') return 'walk_' + ((Math.floor(t / 130) % 4) + 1) + '.webp'
+  return pose + '.webp'
 }
 function bounce(b, area, dt) {
   b.x += b.vx * dt
