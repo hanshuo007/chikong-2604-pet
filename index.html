@@ -586,7 +586,7 @@
     display: none;
   }
 }
-</style></head><body><div id="pet"></div>
+</style><link rel="preload" as="image" href="./cat/game/desk_bg.webp"><link rel="preload" as="image" href="./cat/game/idle_1.webp"></head><body><div id="pet"></div>
 <script>
 "use strict";
 (()=>{
@@ -920,18 +920,18 @@ function stride(m, dx, dy, cap, dt, size) {
 
 // 仅依赖浏览器 API。React 与单文件版使用同一入口。
 const FILES = [
-  'desk_bg.jpg',
-  'idle_1.png',
-  'idle_2.png',
-  'idle_3.png',
-  'idle_4.png',
-  'walk_1.png',
-  'walk_2.png',
-  'walk_3.png',
-  'walk_4.png',
-  'sleep.png',
-  'belly.png',
-  'eat.png',
+  'desk_bg.webp',
+  'idle_1.webp',
+  'idle_2.webp',
+  'idle_3.webp',
+  'idle_4.webp',
+  'walk_1.webp',
+  'walk_2.webp',
+  'walk_3.webp',
+  'walk_4.webp',
+  'sleep.webp',
+  'belly.webp',
+  'eat.webp',
 ]
 const IDLE = [1, 4, 2, 3, 2, 4]
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -1068,7 +1068,7 @@ function controls() {
   )
 }
 function mountPet(root, options = {}) {
-  const base = options.assetBase ?? '/cat/game/'
+  const base = options.assetBase ?? './cat/game/'
   const inline = options.assets
   const wrap = document.createElement('div')
   wrap.className = 'cg-viewport'
@@ -1326,7 +1326,7 @@ function mountPet(root, options = {}) {
       y: Math.min(floor, Math.max(pad.y, catSize * 0.89)),
     }
     const s = Math.min(rect.width * 0.54, h * 0.56, w * 1.03)
-    // eat.png 中白碗底位于 (0.738, 0.952)，水平翻转后与背景对齐。
+    // eat.webp 中白碗底位于 (0.738, 0.952)，水平翻转后与背景对齐。
     // 极窄屏会裁掉背景里的碗。让进食原画自带的碗与脸留在屏内。
     const mealEdge = Math.max(0.402 * s, 0.46 * catSize)
     meal = { x: clamp(bowl.x + 0.238 * s, mealEdge, w - mealEdge), y: clamp(bowl.y, 0.9 * s, floor), s }
@@ -1937,7 +1937,7 @@ function mountPet(root, options = {}) {
       cat.pose !== 'idle'
         ? 0.5
         : classic
-          ? { 'idle_1.png': 0.574, 'idle_2.png': 0.426, 'idle_3.png': 0.427, 'idle_4.png': 0.577 }[key]
+          ? { 'idle_1.webp': 0.574, 'idle_2.webp': 0.426, 'idle_3.webp': 0.427, 'idle_4.webp': 0.577 }[key]
           : 220 / 512
     const flip = (walk && cat.flip) || eat
     const foot = cat.y + (classic && walk ? Math.sin((age * Math.PI) / 0.13) * s * 0.006 : 0)
@@ -2173,6 +2173,6 @@ function mountPet(root, options = {}) {
   }
 }
 
-mountPet(document.getElementById("pet"), {assetBase:"https://backend.miaoda.online/projects/supabase380016550536589312/storage/v1/object/public/resources/cat/game/", parentOrigin:"https://app-fsp34q0ru875.miaoda.online"});
+mountPet(document.getElementById("pet"), {assetBase:"./cat/game/", parentOrigin:"https://app-fsp34q0ru875.miaoda.online"});
 })();
 </script></body></html>
